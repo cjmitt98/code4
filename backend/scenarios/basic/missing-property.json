@@ -1,0 +1,90 @@
+{
+  "id": "basic-missing-property-001",
+  "title": "Missing Property — Registered Guest",
+  "incidentType": "Missing Property",
+  "level": "Basic",
+  "version": 1,
+  "startSceneId": "dispatch",
+  "scenes": [
+    {
+      "id": "dispatch",
+      "speaker": "Dispatch",
+      "dialogue": "Unit 214, respond to a missing-property call at the hotel. The reporting guest is waiting in the room. Please acknowledge and advise when you are responding.",
+      "terminal": false,
+      "choices": [
+        {
+          "id": "acknowledge-and-respond",
+          "label": "Acknowledge the call, advise Dispatch you are responding, and proceed.",
+          "nextSceneId": "guest-contact",
+          "rubricPoints": { "operationalResponse": 5, "communication": 5, "professionalism": 2 },
+          "rubricMax": { "operationalResponse": 5, "communication": 5, "professionalism": 2 }
+        },
+        {
+          "id": "ignore-dispatch",
+          "label": "Do not acknowledge the call or update Dispatch.",
+          "nextSceneId": "guest-contact",
+          "rubricPoints": {},
+          "rubricMax": { "operationalResponse": 5, "communication": 5, "professionalism": 2 }
+        }
+      ]
+    },
+    {
+      "id": "guest-contact",
+      "speaker": "Guest",
+      "dialogue": "Thank you for coming. My watch is missing. I last remember seeing it in the room earlier today. I am registered to this room.",
+      "terminal": false,
+      "choices": [
+        {
+          "id": "verify-and-interview",
+          "label": "Request identification, relay the required identifying details to Dispatch, verify registration status, and ask focused questions about the item and timeline.",
+          "nextSceneId": "engineering-and-report",
+          "rubricPoints": { "operationalResponse": 8, "fiveWsOneH": 10, "communication": 5, "judgment": 5, "professionalism": 2 },
+          "rubricMax": { "operationalResponse": 8, "fiveWsOneH": 10, "communication": 5, "judgment": 5, "professionalism": 2 }
+        },
+        {
+          "id": "skip-verification",
+          "label": "Accept the account without checking identification or registration and leave without gathering a timeline.",
+          "nextSceneId": "engineering-and-report",
+          "rubricPoints": { "judgment": 1 },
+          "rubricMax": { "operationalResponse": 8, "fiveWsOneH": 10, "communication": 5, "judgment": 5, "professionalism": 2 }
+        }
+      ]
+    },
+    {
+      "id": "engineering-and-report",
+      "speaker": "Dispatch",
+      "dialogue": "The guest says the watch may have been left near the bedside table. What will you do before considering the incident complete?",
+      "terminal": false,
+      "choices": [
+        {
+          "id": "engineering-and-documentation",
+          "label": "Ensure Engineering is notified and its report is retrieved before the end of shift; complete the required information and obtain management approval before beginning the incident report.",
+          "nextSceneId": "ending-complete",
+          "rubricPoints": { "operationalResponse": 7, "fiveWsOneH": 10, "communication": 5, "judgment": 10, "documentation": 20, "professionalism": 1 },
+          "rubricMax": { "operationalResponse": 7, "fiveWsOneH": 10, "communication": 5, "judgment": 10, "documentation": 20, "professionalism": 1 }
+        },
+        {
+          "id": "leave-without-engineering",
+          "label": "Leave without notifying Engineering or obtaining its report, and begin the incident report without management approval.",
+          "nextSceneId": "ending-incomplete",
+          "rubricPoints": { "judgment": 1, "documentation": 2 },
+          "rubricMax": { "operationalResponse": 7, "fiveWsOneH": 10, "communication": 5, "judgment": 10, "documentation": 20, "professionalism": 1 }
+        }
+      ]
+    },
+    {
+      "id": "ending-complete",
+      "speaker": "Dispatch",
+      "dialogue": "Copy. The scenario is complete. Your decisions and documentation steps have been recorded for assessment.",
+      "terminal": true,
+      "choices": []
+    },
+    {
+      "id": "ending-incomplete",
+      "speaker": "Dispatch",
+      "dialogue": "Copy. The scenario is complete. Your decisions and documentation steps have been recorded for assessment.",
+      "terminal": true,
+      "choices": []
+    }
+  ]
+}
