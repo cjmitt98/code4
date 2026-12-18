@@ -64,14 +64,30 @@ export function validateScenario(scenario) {
   for (const scene of scenes.values()) for (const choice of scene.choices) {
     if (choice.nextSceneId !== null && !scenes.has(choice.nextSceneId)) throw new ScenarioValidationError(`choice ${choice.id} points to missing scene ${choice.nextSceneId}`);
   }
-  const visited = new Set(); const stack = [scenario.startSceneId]; let reachableTerminal = false;
-  while (stack.length) {
-    const id = stack.pop(); if (visited.has(id)) continue; visited.add(id);
+  // A valid training scenario must have no unreachable content, dead ends, or loops.
+  const visited = new Set();
+  const visiting = new Set();
+  const completed = new Set();
+  function visit(id) {
+    if (visiting.has(id)) throw new ScenarioValidationError(`Scenario contains a cycle involving scene ${id}`);
+    if (completed.has(id)) return;
     const scene = scenes.get(id);
-    if (scene.terminal) reachableTerminal = true;
-    else for (const choice of scene.choices) if (choice.nextSceneId !== null) stack.push(choice.nextSceneId);
+    if (!scene) throw new ScenarioValidationError(`Scenario references missing scene ${id}`);
+    visiting.add(id);
+    visited.add(id);
+    if (!scene.terminal) {
+      for (const choice of scene.choices) {
+        if (choice.nextSceneId !== null) visit(choice.nextSceneId);
+      }
+    }
+    visiting.delete(id);
+    completed.add(id);
   }
-  if (!reachableTerminal) throw new ScenarioValidationError('No terminal ending is reachable from the start scene');
+  visit(scenario.startSceneId);
+  if (visited.size !== scenes.size) {
+    const unreachable = [...scenes.keys()].filter(id => !visited.has(id));
+    throw new ScenarioValidationError(`Scenario contains unreachable scenes: ${unreachable.join(', ')}`);
+  }
   return { sceneCount: scenes.size, reachableSceneCount: visited.size };
 }
 function publicScene(scene) {
