@@ -1,0 +1,100 @@
+{
+  "sourceNote": "Curated starter facts from CODE 4 project discussions. Not the complete handbook. Expand only from reviewed source documents.",
+  "unknowns": [
+    "Do not infer unlisted building connections, access routes, authority, or procedures.",
+    "Casino Tower and Main Tower labels are not assumed equivalent without source confirmation."
+  ],
+  "property": {
+    "orientation": {
+      "north": "Las Vegas Boulevard",
+      "south": "Sammy Davis Jr. Drive"
+    },
+    "access": {
+      "eastValet": "At Las Vegas Boulevard and Circus Circus Drive.",
+      "westValet": "Not connected to West Hallway."
+    },
+    "connections": [
+      "Main/West Tower hallway connection is limited to floors 6–15.",
+      "Promenade connects to Main Tower third level, Skyrise elevator lobby, and West Tower elevator area.",
+      "West Tower elevators are at Registration Lobby and accessible from Promenade; serve all guest floors.",
+      "Main Tower elevators are inside West Hallway; serve floors 2–15.",
+      "Skyrise elevators at Promenade serve guest floors and first floor.",
+      "Manors A–E are separate exterior buildings; do not assume interior connections."
+    ],
+    "eastValet": [
+      "Slots of Fun has north, east, and Yellow Brick Road entrances.",
+      "Yellow Brick Road connects outside to the main casino at Old Keno/Big Chill 1.",
+      "East Valet has North 402 and South 402 fire lanes."
+    ],
+    "roomRanges": {
+      "westTower": "6803–35842; identifier digit 8; left digits indicate floor and final two digits room.",
+      "skyrise": "3703–29750; identifier digit 7; left digits indicate floor and final two digits room.",
+      "mainTower": "203–1535; first one or two digits indicate floor and final two digits room.",
+      "manors": "A 1603–1856; B 1903–2156; C 2203–2456; D 2503–2756; E 2803–3056. Each manor's first two digits identify building/level range."
+    }
+  },
+  "operations": {
+    "deployment": [
+      "West: West Tower, Skyrise, Promenade.",
+      "Main: Midway, West Hallway, Main Casino.",
+      "SAF: Slots of Fun.",
+      "A-Dome Entrance and A-Dome Exit are separate posts staffed all shift.",
+      "Bike units patrol the property; Dispatch sends the nearest available unit regardless of fixed assignment.",
+      "Inside units rotate assigned posts hourly; A-Dome posts remain fixed."
+    ],
+    "assistance": [
+      "Officers remain assigned unless Dispatch directs otherwise.",
+      "State exact assistance needed; update Dispatch when en route.",
+      "Dispatch/management may decline assistance if unnecessary; officer may request again if circumstances change."
+    ],
+    "medical": [
+      "Dispatch needs patient description, symptoms/complaints, approximate age, and conscious/unconscious status; say unknown when unknown.",
+      "Officer stays with patient and updates Dispatch.",
+      "EMS unit number and LVMPD event number/P-numbers should be obtained before departure when time permits; LVMPD event number and P-numbers are required before departure."
+    ],
+    "missingProperty": [
+      "Dispatch assigns routine calls to a specific officer by callsign.",
+      "Officer investigates at scene and may request assistance; Dispatch does not coach.",
+      "Verify identity and registration status. For an unregistered person, verify permission directly with registered guest using contact information on file; involve management if not confirmed.",
+      "Separate firsthand facts, allegations, observations, and assumptions.",
+      "Lock Interrogator access/review is restricted to Managers/Investigations.",
+      "Guest Statement is optional; officer remains present if guest completes it. LVMPD statement depends on guest intent, arrest, or Metro response as applicable.",
+      "Every property-involved incident requires Engineering notification and Engineering Report; retrieve completed report before shift ends.",
+      "Begin incident report only after Management approval; management may send officer back for more information or approve with documented reason."
+    ]
+  },
+  "conduct": {
+    "trespass": [
+      "Confirm identity where possible; if no ID/refuses, escort off property according to procedure.",
+      "Notify Dispatch of direction/location during escort and direction after leaving.",
+      "Prior trespass alone does not authorize detention.",
+      "Detainment requires management direction unless officer personally observes a crime in front of them, per department-specific exception.",
+      "Restraints require management advice or the stated observed-crime/noncompliance condition; refusal to leave alone does not authorize restraints.",
+      "Cooperative registered guests without ID should be directed to retrieve it; do not automatically trespass or criminalize."
+    ],
+    "venueResponsibility": [
+      "Festival Grounds vacant: Circus Circus monitors. Rented: renter hires security; Circus Circus handles outside gates only.",
+      "Black Top vacant: Circus Circus monitors. Rented: Circus Circus does not monitor.",
+      "If rental briefing or responsibility is uncertain, contact managers."
+    ]
+  },
+  "scoring": {
+    "weights": {
+      "operationalResponse": 25,
+      "fiveWsOneH": 20,
+      "communication": 15,
+      "judgment": 15,
+      "documentation": 20,
+      "professionalism": 5
+    },
+    "bands": {
+      "95-100": "Exceptional",
+      "90-94": "Excellent",
+      "80-89": "Proficient",
+      "70-79": "Developing",
+      "60-69": "Needs improvement",
+      "1-59": "Unsatisfactory"
+    },
+    "reportWritingPassing": 80
+  }
+}
