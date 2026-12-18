@@ -52,3 +52,17 @@ test('invalid branch targets are rejected', () => {
   invalid.scenes[0].choices[0].nextSceneId = 'missing-scene';
   assert.throws(() => validateScenario(invalid), ScenarioValidationError);
 });
+
+test('scenario cycles are rejected even when an ending is also reachable', () => {
+  const invalid = structuredClone(scenario);
+  invalid.scenes.find(scene => scene.id === 'guest-contact').choices[0].nextSceneId = 'dispatch';
+  assert.throws(() => validateScenario(invalid), /cycle/i);
+});
+test('unreachable scenes are rejected', () => {
+  const invalid = structuredClone(scenario);
+  invalid.scenes.push({
+    id: 'orphan', speaker: 'Dispatch', dialogue: 'Unreachable scene.',
+    terminal: true, choices: []
+  });
+  assert.throws(() => validateScenario(invalid), /unreachable/i);
+});
